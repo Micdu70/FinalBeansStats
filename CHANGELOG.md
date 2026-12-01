@@ -1,7 +1,7 @@
 ## v2.2
 [Release Date: 2026/12/01]
 - Change: [Overlay] Display "Starting in" instead of "Finish" during countdown info (before round start)
-- Change: "Wins stats" graph (Scottplot) was updated to latest version + minor changes
+- Change: "Wins stats" graph (ScottPlot) was updated to latest version + minor changes
 - Multiple bug fixes & improvements
 ## v2.1
 [Release Date: 2026/11/16]
