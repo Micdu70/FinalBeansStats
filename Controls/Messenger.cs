@@ -313,6 +313,7 @@ namespace FinalBeansStats {
 
             Label lblPrompt = new Label {
                 Text = Message,
+                UseMnemonic = false,
                 Font = Overlay.GetMainFont(14),
                 AutoSize = true,
                 // BackColor = Icon != MsgIcon.Error ? Control.DefaultBackColor : (pIsDarkMode ? Color.DarkRed : Color.Red),

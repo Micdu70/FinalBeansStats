@@ -2443,11 +2443,11 @@ namespace FinalBeansStats {
                         this.CheckForNewVersionJob();
                     }
                     if (this.CurrentSettings.ShowChangelog) {
-                        using (var webClient = new WebClient()) {
+                        using (ApiWebClient web = new ApiWebClient()) {
                             try {
                                 string currentAppVersion = Assembly.GetEntryAssembly().GetName().Version.ToString(2);
                                 //string changeLogContent = File.ReadAllText(Path.Combine(CURRENTDIR, "CHANGELOG.md"));
-                                string changeLogContent = webClient.DownloadString(Utils.FINALBEANSSTATS_RELEASES_CHANGELOG_URL);
+                                string changeLogContent = web.DownloadString(Utils.FINALBEANSSTATS_RELEASES_CHANGELOG_URL);
                                 string[] changeLogLines = changeLogContent.Split(new[] { '\n' });
                                 List<string> changeLog = new List<string>();
                                 foreach (string lineInfo in changeLogLines) {
