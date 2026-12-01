@@ -1136,7 +1136,9 @@ namespace FinalBeansStats {
                     this.lblFinish.TextRight = Stats.QueuedPlayers.ToString();
                     this.lblFinish.ForeColor = this.ForeColor;
                 } else {
-                    this.lblFinish.Text = $@"{Multilingual.GetWord("overlay_finish")} :";
+                    this.lblFinish.Text = Stats.CountdownStartDate != DateTime.MinValue ? $@"{Multilingual.GetWord("overlay_starting_in")} :" :
+                                          !Stats.IsDisplayOverlayTime || Stats.IsShowStarting ? string.Empty :
+                                          $@"{Multilingual.GetWord("overlay_finish")} :";
                     DateTime start = this.lastRound.Start;
                     DateTime end = this.lastRound.End;
                     DateTime? finish = this.lastRound.Finish;
@@ -1150,17 +1152,17 @@ namespace FinalBeansStats {
                         if (secondsDiff > -5.0) {
                             this.lblFinish.TextRight = $"{precountDuration + (int)Math.Ceiling(secondsDiff):N0}";
                         } else {
-                            this.lblFinish.TextRight = secondsDiff > -6.0 ? "Go!" : "-";
+                            this.lblFinish.TextRight = secondsDiff > -6.0 ? "0" : "-";
                         }
-                        this.lblFinish.ForeColor = secondsDiff > -1.0 ? Color.FromArgb(240, 210, 230)
-                                                 : secondsDiff > -2.0 ? Color.FromArgb(240, 190, 215)
-                                                 : secondsDiff > -3.0 ? Color.FromArgb(220, 200, 235)
-                                                 : secondsDiff > -4.0 ? Color.FromArgb(140, 200, 235)
-                                                 : secondsDiff > -5.0 ? Color.FromArgb(240, 190, 175)
-                                                 : secondsDiff > -6.0 ? Color.FromArgb(220, 235, 235)
+                        this.lblFinish.ForeColor = secondsDiff > -1.0 ? Color.FromArgb(220, 160, 255)
+                                                 : secondsDiff > -2.0 ? Color.FromArgb(255, 160, 255)
+                                                 : secondsDiff > -3.0 ? Color.FromArgb(240, 215, 255)
+                                                 : secondsDiff > -4.0 ? Color.FromArgb(155, 220, 255)
+                                                 : secondsDiff > -5.0 ? Color.FromArgb(255, 200, 185)
+                                                 : secondsDiff > -6.0 ? Color.FromArgb(240, 255, 255)
                                                  : this.ForeColor;
                     } else if (!Stats.IsDisplayOverlayTime || Stats.IsShowStarting) {
-                        this.lblFinish.TextRight = "-";
+                        this.lblFinish.TextRight = string.Empty;
                         this.lblFinish.ForeColor = this.ForeColor;
                     } else if (finish.HasValue) {
                         TimeSpan time = finish.GetValueOrDefault(start) - start;
@@ -2101,7 +2103,9 @@ namespace FinalBeansStats {
             this.lblRound.Text = $@"{Multilingual.GetWord("overlay_round_prefix")}1{Multilingual.GetWord("overlay_round_suffix")} :";
             this.lblWins.Text = $@"{Multilingual.GetWord("overlay_wins")} :";
             this.lblWins.TextRight = $"0{Multilingual.GetWord("overlay_inning")} - 0.0%";
-            this.lblFinish.Text = $@"{Multilingual.GetWord("overlay_finish")} :";
+            this.lblFinish.Text = Stats.CountdownStartDate != DateTime.MinValue ? $@"{Multilingual.GetWord("overlay_starting_in")} :" :
+                                  !Stats.IsDisplayOverlayTime || Stats.IsShowStarting ? string.Empty :
+                                  $@"{Multilingual.GetWord("overlay_finish")} :";
             this.lblPlayers.Text = $@"{Multilingual.GetWord("overlay_players")} :";
             this.ResumeLayout();
         }
